@@ -1,0 +1,14 @@
+text,verdadeiro,previsto,probabilidade_clickbait,tipo_erro,confianca_erro,distancia_05,modelo
+Curiosidade: algumas espécies de pássaros conseguem imitar sons de alarme de outros animais para se proteger de predadores,0,1,0.5476611914252183,Falso positivo,0.4523388085747817,0.0476611914252183,Regressão Logística
+Descoberta científica sugere que a água em Marte pode ter condições para sustentar vida microbiana,0,1,0.6047871221630642,Falso positivo,0.3952128778369358,0.10478712216306418,Regressão Logística
+Descoberta recente: cães conseguem sentir o tempo passar e sabem quanto tempo seus donos estão fora de casa,0,1,0.6083612426720579,Falso positivo,0.39163875732794207,0.10836124267205793,Regressão Logística
+"Banco X anuncia fusão com Banco Y, criando o maior conglomerado financeiro do país",0,1,0.6479466673723845,Falso positivo,0.3520533326276155,0.1479466673723845,Regressão Logística
+Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6562423651999466,Falso positivo,0.3437576348000534,0.1562423651999466,Regressão Logística
+Fiasco total: Seleção nacional humilhada em derrota por goleada no amistoso internacional,1,0,0.49378552625028665,Falso negativo,0.49378552625028665,0.006214473749713345,Regressão Logística
+Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.4881129980152151,Falso negativo,0.4881129980152151,0.011887001984784873,Regressão Logística
+Assalto cinematográfico a banco termina em perseguição policial e prisão de criminosos,1,0,0.48082060909737157,Falso negativo,0.48082060909737157,0.019179390902628435,Regressão Logística
+Brasil à beira do colapso econômico: Banco Central eleva taxa de juros para conter crise,1,0,0.4718757934378228,Falso negativo,0.4718757934378228,0.02812420656217718,Regressão Logística
+Acordo secreto entre partidos promete revolução no combate à pobreza no país,1,0,0.4552778185489043,Falso negativo,0.4552778185489043,0.04472218145109569,Regressão Logística
+Flagra: Leonardo DiCaprio arrasa nas ondas de Malibu em dia de lazer radical,1,0,0.44325124885104206,Falso negativo,0.44325124885104206,0.05674875114895794,Regressão Logística
+Polêmica: Árbitro é suspenso por decisão que mudou rumo de partida crucial,1,0,0.42380178079315456,Falso negativo,0.42380178079315456,0.07619821920684544,Regressão Logística
+Selena Gomez revela planos de turnê mundial que vai agitar fãs ao redor do globo,1,0,0.4112900665833803,Falso negativo,0.4112900665833803,0.0887099334166197,Regressão Logística
