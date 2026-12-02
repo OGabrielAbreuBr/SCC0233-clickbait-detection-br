@@ -1,0 +1,4 @@
+modelo,representacao,parametros,f1_cv
+Decision Tree,tfidf_atributos,"{'classificador__max_depth': 10, 'classificador__min_samples_leaf': 5}",0.9615539063345878
+Random Forest,tfidf_atributos,"{'classificador__max_depth': None, 'classificador__min_samples_leaf': 2}",0.9731687583640964
+Regressão Logística,tfidf_atributos,{'classificador__C': 3.0},0.9752650175713755

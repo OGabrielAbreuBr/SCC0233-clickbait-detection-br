@@ -1,14 +1,21 @@
 text,verdadeiro,previsto,probabilidade_clickbait,tipo_erro,confianca_erro,distancia_05,modelo
-Curiosidade: algumas espécies de pássaros conseguem imitar sons de alarme de outros animais para se proteger de predadores,0,1,0.5476611914252183,Falso positivo,0.4523388085747817,0.0476611914252183,Regressão Logística
-Descoberta científica sugere que a água em Marte pode ter condições para sustentar vida microbiana,0,1,0.6047871221630642,Falso positivo,0.3952128778369358,0.10478712216306418,Regressão Logística
-Descoberta recente: cães conseguem sentir o tempo passar e sabem quanto tempo seus donos estão fora de casa,0,1,0.6083612426720579,Falso positivo,0.39163875732794207,0.10836124267205793,Regressão Logística
-"Banco X anuncia fusão com Banco Y, criando o maior conglomerado financeiro do país",0,1,0.6479466673723845,Falso positivo,0.3520533326276155,0.1479466673723845,Regressão Logística
-Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6562423651999466,Falso positivo,0.3437576348000534,0.1562423651999466,Regressão Logística
-Fiasco total: Seleção nacional humilhada em derrota por goleada no amistoso internacional,1,0,0.49378552625028665,Falso negativo,0.49378552625028665,0.006214473749713345,Regressão Logística
-Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.4881129980152151,Falso negativo,0.4881129980152151,0.011887001984784873,Regressão Logística
-Assalto cinematográfico a banco termina em perseguição policial e prisão de criminosos,1,0,0.48082060909737157,Falso negativo,0.48082060909737157,0.019179390902628435,Regressão Logística
-Brasil à beira do colapso econômico: Banco Central eleva taxa de juros para conter crise,1,0,0.4718757934378228,Falso negativo,0.4718757934378228,0.02812420656217718,Regressão Logística
-Acordo secreto entre partidos promete revolução no combate à pobreza no país,1,0,0.4552778185489043,Falso negativo,0.4552778185489043,0.04472218145109569,Regressão Logística
-Flagra: Leonardo DiCaprio arrasa nas ondas de Malibu em dia de lazer radical,1,0,0.44325124885104206,Falso negativo,0.44325124885104206,0.05674875114895794,Regressão Logística
-Polêmica: Árbitro é suspenso por decisão que mudou rumo de partida crucial,1,0,0.42380178079315456,Falso negativo,0.42380178079315456,0.07619821920684544,Regressão Logística
-Selena Gomez revela planos de turnê mundial que vai agitar fãs ao redor do globo,1,0,0.4112900665833803,Falso negativo,0.4112900665833803,0.0887099334166197,Regressão Logística
+Goleiro do Time W faz defesa incrível e garante a vitória no último minuto,0,1,0.9960243215709262,Falso positivo,0.9960243215709262,0.49602432157092624,Regressão Logística
+Alguns pássaros são capazes de imitar sons humanos de forma surpreendente,0,1,0.7555230708129856,Falso positivo,0.7555230708129856,0.25552307081298564,Regressão Logística
+Escândalo no tapete vermelho: Celebridade é flagrada com look ousado em evento de gala,0,1,0.7042280937707067,Falso positivo,0.7042280937707067,0.20422809377070672,Regressão Logística
+Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6501230448230483,Falso positivo,0.6501230448230483,0.15012304482304828,Regressão Logística
+Acordo histórico impulsiona economia brasileira para novas alturas,1,0,0.03840766417724688,Falso negativo,0.9615923358227532,0.4615923358227531,Regressão Logística
+Taylor Swift choca fãs ao revelar planos para mega turnê mundial em 2023,1,0,0.05705666809598269,Falso negativo,0.9429433319040174,0.4429433319040173,Regressão Logística
+Dólar dispara e especialistas alertam para o caos econômico,1,0,0.06089330571783042,Falso negativo,0.9391066942821695,0.4391066942821696,Regressão Logística
+Fenômeno: jogador C faz hat-trick e brilha em campo,1,0,0.08132224745002019,Falso negativo,0.9186777525499799,0.4186777525499798,Regressão Logística
+Políticos debatem mudança que pode afetar drasticamente seu bolso,1,0,0.0990516146310711,Falso negativo,0.9009483853689289,0.4009483853689289,Regressão Logística
+Gigi Hadid arrasa e é coroada modelo do ano em premiação de moda,1,0,0.12174847505956914,Falso negativo,0.8782515249404309,0.37825152494043085,Regressão Logística
+Grande operação policial desmantela quadrilha do tráfico na cidade,1,0,0.12618447625746085,Falso negativo,0.8738155237425391,0.3738155237425391,Regressão Logística
+Pesquisa revela desconfiança generalizada: Índice de confiança do consumidor despenca,1,0,0.12646320522756876,Falso negativo,0.8735367947724313,0.37353679477243124,Regressão Logística
+Fuga cinematográfica: presos perigosos escapam de prisão de segurança máxima em ousada ação planejada,1,0,0.491402338054035,Falso negativo,0.508597661945965,0.008597661945965007,Regressão Logística
+Assalto cinematográfico a banco termina em perseguição policial e prisão de criminosos,1,0,0.48902392411341417,Falso negativo,0.5109760758865858,0.010976075886585834,Regressão Logística
+Escândalo: Árbitro decide jogo com pênalti duvidoso no apagar das luzes,1,0,0.48874130165018137,Falso negativo,0.5112586983498186,0.01125869834981863,Regressão Logística
+Brasileiro conquista corações em Paris e é considerado o turista mais amado da cidade luz,1,0,0.4844869053788937,Falso negativo,0.5155130946211063,0.015513094621106283,Regressão Logística
+Revolta: Deputados aprovam projeto polêmico que pode transformar a educação no país,1,0,0.46570648622932564,Falso negativo,0.5342935137706744,0.034293513770674355,Regressão Logística
+Bomba: Justin Bieber e Hailey Baldwin têm briga feia em restaurante chique de Los Angeles,1,0,0.4586943434218588,Falso negativo,0.5413056565781412,0.041305656578141225,Regressão Logística
+Drama e emoção: Seleção nacional luta até o fim e garante vaga na fase seguinte do torneio,1,0,0.4342584899661755,Falso negativo,0.5657415100338246,0.0657415100338245,Regressão Logística
+Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.4309239139250576,Falso negativo,0.5690760860749424,0.06907608607494242,Regressão Logística
