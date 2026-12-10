@@ -1,0 +1,337 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx,url}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\sloppy
+\graphicspath{{figuras/}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\palavraschave}[1]{\vspace{6pt}\small\par\noindent\textbf{Palavras-chave:} #1}
+
+\title{Detecção de Clickbait\\ em Português:\\ Avaliação, Calibração e Robustez}
+\author{Gabriel de Andrade Abreu\inst{1}\\ Isabela Beatriz Sousa Nunes Farias\inst{1}}
+\address{Instituto de Ciências Matemáticas e de Computação\\
+Universidade de São Paulo (ICMC-USP)\\
+São Carlos -- SP -- Brasil\\
+SCC0233 -- Aplicações de Aprendizado de Máquina e Mineração de Dados}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study evaluates clickbait detection in Brazilian Portuguese using 9,509 cleaned headlines.
+Three text representations and six classifier families were compared with stratified
+cross-validation. An AutoML search selected a logistic-loss stochastic gradient descent classifier
+with TF-IDF and linguistic features, reaching an F1 score of 0.9784 on the held-out test set,
+slightly above the best manually tuned model (0.9769). Calibration, ablation, error analysis, and
+natural test subsets show that high aggregate performance does not eliminate dependence on surface
+cues. Results are limited to this dataset and should not be interpreted as evidence of external
+validity.
+\keywords{Clickbait detection, text classification, AutoML, calibration, robustness}
+\end{abstract}
+
+\begin{resumo}
+Este trabalho avalia a detecção de clickbait em português brasileiro usando 9.509 manchetes após a
+limpeza. Foram comparadas três representações e seis famílias de classificadores, com validação
+cruzada estratificada. A busca AutoML selecionou SGD com perda logística e TF-IDF combinado a
+atributos linguísticos, atingindo F1 de 0,9784 no teste reservado, ligeiramente acima do melhor
+modelo ajustado manualmente (0,9769). Calibração, ablação, análise de erros e subconjuntos naturais
+mostram que o alto desempenho agregado não elimina a dependência de sinais superficiais. Os
+resultados se limitam a esta base e não demonstram validade externa.
+\palavraschave{Detecção de clickbait; classificação de textos; AutoML; calibração; robustez.}
+\end{resumo}
+
+\newcommand{\figura}[3]{%
+  \begin{figure}[ht]
+    \centering
+    \includegraphics[width=#2\textwidth]{#1}
+    \caption{#3}
+  \end{figure}%
+}
+
+\section{Introdução}
+Manchetes em plataformas digitais competem pela atenção dos leitores e podem recorrer a suspense,
+exagero ou omissão para estimular cliques. Esse estilo, denominado \textit{clickbait}, não implica
+necessariamente falsidade, mas pode dificultar a avaliação do conteúdo antes da leitura. A detecção
+automática é, portanto, um problema de classificação de textos com implicações para a qualidade da
+informação.
+
+A revisão de Jácobo-Morales e Marino-Jiménez \cite{jacobo2024} sintetiza indicadores linguísticos
+recorrentes, como pronomes, imperativos, linguagem emocional, pontuação, números e suspense. Estudos
+de classificação frequentemente utilizam TF-IDF e modelos tradicionais \cite{lwin2025,alarfaj2026};
+ainda assim, o desempenho pode refletir regularidades particulares da base. Também é necessário
+avaliar as probabilidades produzidas, pois F1 e acurácia não medem calibração \cite{niculescu2005}.
+
+Este trabalho compara modelos e representações para títulos em português brasileiro e avalia
+calibração, interpretabilidade e robustez a marcadores superficiais. A análise AutoML amplia a
+seleção manual: além de Decision Tree, Random Forest e Regressão Logística, a busca considera Extra
+Trees, AdaBoost e SGD Logístico. As perguntas de pesquisa são: (QP1) quais atributos são mais
+relevantes? (QP2) como modelos e representações afetam o desempenho? (QP3) a calibração melhora a
+qualidade probabilística? (QP4) os modelos dependem de marcadores superficiais? (QP5) como variam
+entre folds e em títulos sem tais marcadores?
+
+\section{Dados e análise exploratória}
+\subsection{Base, limpeza e partições}
+Utilizou-se o Detector de Clickbait BR, disponibilizado por Rosa
+\cite{rosa2025dataset,rosa2025modelo}. A documentação descreve manchetes de portais brasileiros
+generalistas e especializados em economia, esportes e entretenimento, rotuladas manualmente segundo
+sensacionalismo, omissão, hipérbole e apelo à curiosidade. O arquivo bruto carregado continha 10.166
+linhas, divergindo da contagem apresentada na documentação.
+
+Foram mantidos apenas texto e rótulo binário. A limpeza removeu títulos vazios, registros inválidos,
+conflitos e duplicatas exatas ou normalizadas. A chave de normalização aplicou Unicode NFC,
+minúsculas, remoção de pontuação e padronização de espaços, preservando acentos. Não foram
+observados valores inválidos ou conflitos de rótulo. Após a remoção de 634 duplicatas exatas e 23
+normalizadas, restaram 9.509 títulos: 4.441 não-clickbaits e 5.068 clickbaits. A distribuição foi de
+46,7\% e 53,3\%, respectivamente.
+
+A divisão estratificada, com semente 42, reservou 80\% para desenvolvimento (7.607 exemplos) e 20\%
+para teste (1.902). Não houve sobreposição de chaves normalizadas entre partições. A validação
+cruzada no desenvolvimento usou cinco folds estratificados. A EDA revisada também foi limitada ao
+desenvolvimento; porém, a escolha histórica dos seis termos lexicais e da baseline de pontuação foi
+influenciada por uma exploração anterior da base completa, limitação que não pode ser eliminada
+retroativamente.
+
+\subsection{Padrões exploratórios}
+No desenvolvimento, a média de palavras foi 14,19 para clickbaits e 10,38 para títulos
+não-clickbait. Exclamações ocorreram em 82,73\% dos clickbaits e 0,03\% dos demais; interrogações,
+em 9,00\% e 0,03\%. Os termos \textit{descubra}, \textit{veja}, \textit{saiba}, \textit{incrível} e
+\textit{acreditar} apareceram exclusivamente ou quase exclusivamente na classe positiva. Esses
+padrões motivaram uma baseline de exclamação e análises de ablação, mas não são tratados como causas
+do rótulo: pontuação e apelo à curiosidade também fazem parte dos critérios de anotação.
+
+\section{Metodologia}
+\subsection{Representações e atributos}
+Foram extraídos 17 atributos numéricos. Dez descrevem comprimento e forma: quantidade de palavras,
+caracteres, comprimento médio das palavras, contagens e presenças de exclamações e interrogações,
+reticências, dígitos e proporção de maiúsculas. Os sete restantes contam categorias lexicais de
+pronomes pessoais e demonstrativos, imperativos, termos emocionais, suspense, curiosidade e
+intensificadores. As contagens utilizam listas de termos e limites de palavra, sem análise
+morfossintática.
+
+A representação TF-IDF empregou unigramas e bigramas, até 5.000 atributos, frequência documental
+mínima dois e sem remoção explícita de palavras vazias. Compararam-se atributos numéricos (R1),
+TF-IDF isolado e a combinação TF-IDF + atributos (R3). Os atributos numéricos foram padronizados. O
+vetorizador e o escalonador permaneceram dentro dos pipelines e foram ajustados em cada fold,
+evitando vazamento entre treino e validação.
+
+\subsection{Modelos e busca AutoML}
+Duas baselines foram usadas: classe majoritária e a regra de que qualquer título com exclamação é
+clickbait. A comparação manual incluiu Decision Tree, Random Forest e Regressão Logística. Os
+modelos foram avaliados nas três representações; a melhor representação de cada família foi
+selecionada por F1 médio em validação cruzada, seguida por uma busca GridSearchCV pequena de
+hiperparâmetros.
+
+A busca AutoML foi implementada com FLAML Tune sobre pipelines do Scikit-learn. Seu espaço incluiu
+seis famílias (Decision Tree, Random Forest, Extra Trees, Regressão Logística, SGD Logístico e
+AdaBoost) e R1/R3. Foram executadas 36 configurações: dois pontos iniciais por combinação
+família-representação e 12 avaliações adicionais amostradas pelo Tune. Os hiperparâmetros próprios
+de cada família foram ajustados; a métrica de seleção foi F1. Assim como na busca manual, todos os
+ajustes ocorreram apenas no desenvolvimento. A melhor configuração foi reajustada nesse conjunto e
+avaliada uma vez no teste reservado. Os resultados não implicam busca sobre todos os algoritmos
+existentes, mas sobre o espaço declarado.
+
+\subsection{Calibração, interpretação e robustez}
+Para os três modelos manuais selecionados e para o vencedor AutoML, compararam-se probabilidades
+originais, calibradas por Sigmoid e por Isotonic. O calibrador foi ajustado com cinco folds no
+desenvolvimento, usando previsões fora da amostra; o pipeline final foi então reajustado no
+desenvolvimento \cite{sklearncalibration}. As métricas no teste são descritivas e não constituem
+nova seleção independente.
+
+A interpretabilidade empregou uma árvore de atributos, importância por permutação de um Random
+Forest (oito repetições, F1) e coeficientes de regressão logística com TF-IDF. A análise de erros
+comparou o melhor modelo manual, escolhido por validação, ao vencedor AutoML.
+
+A ablação avaliou sete cenários: apenas pontuação (A1), atributos (A2), TF-IDF (A3), representação
+combinada (A4), remoção de pontuação (A5), remoção dos seis termos (A6) e remoção conjunta (A7).
+Cada família manteve seus hiperparâmetros selecionados e foi retreinada em cada cenário. A5 e A7
+removem exclamações, interrogações, reticências e os atributos correspondentes; A6 preserva a
+pontuação. Além disso, foram avaliados subconjuntos naturais do teste, sem alterar títulos ou
+reajustar modelos.
+
+\subsection{Métricas}
+Reportam-se acurácia, precisão, recall, F1 da classe positiva e ROC-AUC. Para probabilidades,
+usam-se Brier Score e Log Loss; valores menores indicam melhor qualidade probabilística, mas ambas
+as métricas também refletem discriminação. O F1 é a métrica de seleção das buscas. As classes
+previstas usam o limiar padrão 0,5.
+
+\section{Resultados e discussão}
+\subsection{Desempenho e seleção AutoML}
+A representação combinada foi selecionada nas três famílias manuais. Entre elas, a Regressão
+Logística obteve o maior F1 de teste (0,9769). Na busca ampliada, o SGD Logístico com R3 foi o
+melhor candidato: F1 de validação cruzada 0,9782 (desvio-padrão 0,0032) e ROC-AUC média 0,9975. No
+teste, atingiu F1 0,9784 e ROC-AUC 0,9976. A diferença para o melhor modelo manual foi 0,0016 em F1
+(0,16 ponto percentual), ganho modesto e restrito a esta partição.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Desempenho no teste reservado por modelo e representação.}\label{tab:classificacao}
+\begin{tabular}{llrrrrr}\toprule
+Modelo & Representação & Acc. & Precisão & Recall & F1 & AUC\\\midrule
+Maioritária & -- & 0,5331 & 0,5331 & 1,0000 & 0,6955 & --\\
+Exclamação & -- & 0,9085 & 1,0000 & 0,8284 & 0,9061 & --\\\midrule
+Decision Tree & Atributos & 0,9411 & 0,9913 & 0,8974 & 0,9420 & 0,9758\\
+Decision Tree & TF-IDF & 0,7718 & 0,9850 & 0,5809 & 0,7308 & 0,8530\\
+Decision Tree & Combinada & 0,9564 & 0,9814 & 0,9359 & 0,9581 & 0,9745\\
+Random Forest & Atributos & 0,9469 & 0,9831 & 0,9162 & 0,9484 & 0,9824\\
+Random Forest & TF-IDF & 0,9338 & 0,9684 & 0,9053 & 0,9358 & 0,9826\\
+Random Forest & Combinada & 0,9727 & 0,9969 & 0,9517 & 0,9738 & 0,9983\\
+Regressão Logística & Atributos & 0,9453 & 0,9892 & 0,9073 & 0,9465 & 0,9794\\
+Regressão Logística & TF-IDF & 0,9427 & 0,9679 & 0,9231 & 0,9450 & 0,9878\\
+Regressão Logística & Combinada & 0,9758 & 0,9959 & 0,9586 & 0,9769 & 0,9980\\
+\textbf{AutoML -- SGD Logístico} & \textbf{Combinada} & \textbf{0,9774} & \textbf{0,9949} & \textbf{0,9625} & \textbf{0,9784} & \textbf{0,9976}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Entre as melhores configurações por família na busca AutoML, o F1 de validação foi 0,9782 para SGD
+Logístico, 0,9680 para Regressão Logística, 0,9623 para Random Forest, 0,9601 para Decision Tree e
+Extra Trees e 0,9555 para AdaBoost. A heurística de exclamação atingiu F1 0,9061; portanto, o
+vencedor AutoML a superou em 7,23 pontos percentuais. TF-IDF isolado foi especialmente desfavorável
+à árvore (F1 0,7308), enquanto a representação combinada foi melhor nas três famílias manuais.
+\figura{comparacao_modelos}{0.86}{F1 no teste por classificador e representação.}
+\figura{matrizes_confusao}{0.95}{Matrizes de confusão dos modelos manuais selecionados e do vencedor AutoML.}
+
+\subsection{Calibração}
+A calibração Isotonic do AutoML alcançou F1 0,9832, Brier 0,0147 e Log Loss 0,0559 no teste. Para o
+Random Forest, Sigmoid reduziu o Brier de 0,0261 para 0,0140 e Log Loss de 0,1180 para 0,0536. Para
+a regressão logística, Isotonic reduziu essas perdas de 0,0184 para 0,0148 e de 0,0681 para 0,0546.
+São comparações descritivas no teste; o melhor F1 calibrado não substitui a seleção de modelos
+conduzida no desenvolvimento.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Calibração no teste: F1, Brier e Log Loss.}\label{tab:calibracao}
+\begin{tabular}{llrrr}\toprule
+Modelo & Método & F1 & Brier & Log Loss\\\midrule
+Decision Tree & Original & 0,9581 & 0,0370 & 0,2233\\
+Decision Tree & Sigmoid & 0,9581 & 0,0383 & 0,1499\\
+Decision Tree & Isotonic & 0,9581 & 0,0365 & 0,1424\\
+Random Forest & Original & 0,9738 & 0,0261 & 0,1180\\
+Random Forest & Sigmoid & 0,9827 & 0,0140 & 0,0536\\
+Random Forest & Isotonic & 0,9827 & 0,0143 & 0,0540\\
+Regressão Logística & Original & 0,9769 & 0,0184 & 0,0681\\
+Regressão Logística & Sigmoid & 0,9821 & 0,0149 & 0,0566\\
+Regressão Logística & Isotonic & 0,9832 & 0,0148 & 0,0546\\
+AutoML -- SGD Logístico & Original & 0,9784 & 0,0166 & 0,0759\\
+AutoML -- SGD Logístico & Sigmoid & 0,9811 & 0,0158 & 0,0749\\
+AutoML -- SGD Logístico & Isotonic & 0,9832 & 0,0147 & 0,0559\\\bottomrule
+\end{tabular}
+\end{table}
+\figura{curvas_calibracao}{0.95}{Curvas de calibração por modelo, com dez intervalos por quantis.}
+\figura{metricas_calibracao}{0.95}{Brier Score e Log Loss antes e depois da calibração.}
+
+\subsection{Atributos e análise de erros}
+Na árvore de atributos, a raiz utilizou quantidade de exclamações; imperativos e comprimento também
+aparecem entre as primeiras divisões. Os limiares estão na escala padronizada. A importância por
+permutação destacou presença de exclamação (0,1475), imperativos (0,1008), quantidade de exclamações
+(0,0477), caracteres (0,0379) e termos emocionais (0,0282). Na regressão logística TF-IDF, os
+maiores coeficientes positivos incluíram \textit{descubra} (7,99), \textit{veja} (6,29),
+\textit{como} (5,46) e \textit{incrível} (4,51). Essas associações não indicam causalidade.
+\figura{arvore_decisao}{0.88}{Primeiros níveis da árvore de atributos; limiares padronizados.}
+\figura{importancia_random_forest}{0.83}{Importância por permutação no Random Forest de atributos.}
+\figura{coeficientes_logistica}{0.83}{Coeficientes lexicais da regressão logística com TF-IDF.}
+
+O melhor modelo manual (regressão logística) registrou 42 falsos negativos e quatro falsos
+positivos. O AutoML registrou 38 falsos negativos e cinco falsos positivos. Exemplos de alta
+confiança ilustram ambiguidades de anotação: o AutoML marcou como clickbait o título informativo
+``Goleiro do Time W faz defesa incrível e garante a vitória no último minuto'' (rótulo 0,
+probabilidade 1,000), e classificou como não-clickbait ``Taylor Swift choca fãs ao revelar planos
+para mega turnê mundial em 2023'' (rótulo 1, probabilidade de clickbait 0,0045). A inspeção é
+descritiva e não foi usada para reajustar os modelos.
+
+\subsection{Ablação e robustez}
+Todos os modelos tiveram F1 0,9178 em A1, que utiliza apenas pontuação, refletindo a regra de
+rotulagem e a composição deste conjunto. Com a representação combinada (A4), o AutoML obteve F1
+0,9784. Na remoção conjunta (A7), seu F1 foi 0,9518 e recall 0,6935; o modelo manteve o maior F1 dos
+quatro, mas deixou de identificar aproximadamente 30\% dos positivos nesse subconjunto. A remoção de
+características altera a representação e pode alterar o significado do texto; a ablação não
+demonstra causalidade.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{F1 no teste por cenário de ablação.}\label{tab:ablacao}
+\begin{tabular}{lrrrr}\toprule
+Cenário & Árvore & Random Forest & Reg. Logística & AutoML -- SGD\\\midrule
+A1 -- Apenas pontuação & 0,9178 & 0,9178 & 0,9178 & 0,9178\\
+A2 -- Atributos & 0,9460 & 0,9484 & 0,9460 & 0,9389\\
+A3 -- TF-IDF & 0,7594 & 0,9358 & 0,9477 & 0,9532\\
+A4 -- Combinada & 0,9581 & 0,9738 & 0,9769 & 0,9784\\
+A5 -- Sem pontuação & 0,8966 & 0,9540 & 0,9655 & 0,9643\\
+A6 -- Sem termos & 0,9490 & 0,9702 & 0,9718 & 0,9739\\
+A7 -- Sem ambos & 0,8672 & 0,9494 & 0,9587 & 0,9518\\\bottomrule
+\end{tabular}
+\end{table}
+\figura{ablacao}{0.83}{F1 por cenário de ablação. A4 é a referência combinada.}
+
+\subsection{Generalização e subconjuntos naturais}
+A Tabela~\ref{tab:generalizacao} resume as configurações selecionadas. O AutoML apresentou
+desvio-padrão de F1 0,0032 entre folds e diferença treino--validação de 0,0175. Esses resultados
+indicam consistência interna, não validade em outras fontes ou períodos.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Generalização das melhores configurações: F1 de treino, validação e teste.}\label{tab:generalizacao}
+\begin{tabular}{lrrrrr}\toprule
+Modelo & Treino & CV média & DP & Teste & Treino--CV\\\midrule
+Decision Tree & 0,9707 & 0,9616 & 0,0077 & 0,9581 & 0,0091\\
+Random Forest & 0,9886 & 0,9732 & 0,0029 & 0,9738 & 0,0155\\
+Reg. Logística & 0,9906 & 0,9753 & 0,0022 & 0,9769 & 0,0153\\
+AutoML -- SGD & 0,9957 & 0,9782 & 0,0032 & 0,9784 & 0,0175\\\bottomrule
+\end{tabular}
+\end{table}
+
+Em subconjuntos naturais, todos os modelos tiveram recall 1,0 entre os 840 títulos com exclamação,
+grupo que contém somente positivos. Sem exclamações, o recall do AutoML foi 0,7816; sem os seis
+termos, 0,9188; sem ambos os tipos de marcadores, 0,6935. Este último subconjunto contém 124
+clickbaits e 887 não-clickbaits. A acurácia isolada seria enganosa devido ao desequilíbrio local; o
+recall e o F1 revelam a perda de detecção da classe positiva.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Recall de clickbait em subconjuntos naturais do teste.}\label{tab:subconjuntos}
+\begin{tabular}{lrrrr}\toprule
+Subconjunto & Árvore & Random Forest & Reg. Logística & AutoML\\\midrule
+Com exclamação & 1,0000 & 1,0000 & 1,0000 & 1,0000\\
+Sem exclamação & 0,6264 & 0,7184 & 0,7586 & 0,7816\\
+Com marcador lexical & 0,9963 & 0,9982 & 0,9982 & 1,0000\\
+Sem marcador lexical & 0,8654 & 0,8974 & 0,9124 & 0,9188\\
+Sem todos os marcadores & 0,4919 & 0,6129 & 0,6694 & 0,6935\\\bottomrule
+\end{tabular}
+\end{table}
+\figura{subconjuntos_teste}{0.9}{Recall nos subconjuntos naturais sem marcadores.}
+\figura{profundidade_arvore}{0.82}{F1 de treino e validação da árvore de atributos por profundidade.}
+
+\section{Limitações}
+A avaliação utiliza uma única base, sem validação externa. A documentação não informa concordância
+entre anotadores. O protocolo de deduplicação reduz repetições textuais, mas não garante ausência de
+similaridade semântica entre partições. A escolha histórica de marcadores foi influenciada pela EDA
+da base completa, e os critérios de rótulo incluem sinais que também são atributos dos modelos. A
+busca AutoML cobre seis famílias e duas representações, não todo algoritmo possível; o orçamento de
+36 configurações limita a exploração. A seleção de hiperparâmetros e o ajuste dos calibradores usam
+o mesmo conjunto de desenvolvimento, sem validação aninhada. Diferenças de desempenho foram
+reportadas descritivamente, sem intervalos de confiança.
+
+\section{Conclusão}
+A combinação de TF-IDF e atributos estruturais/lexicais superou as representações isoladas nas
+configurações manuais selecionadas. A busca AutoML, ampliada para seis famílias de classificadores,
+escolheu SGD Logístico com F1 0,9784 no teste, ganho de 0,16 ponto percentual sobre a regressão
+logística manual (0,9769). O ganho é pequeno e deve ser interpretado no escopo da base e da divisão
+utilizada.
+
+Calibração melhorou as perdas probabilísticas, enquanto interpretabilidade e ablação evidenciaram a
+importância de pontuação e termos apelativos. O AutoML preservou maior recall nos subconjuntos sem
+marcadores entre os modelos comparados, mas ainda identificou apenas 69,35\% dos clickbaits sem
+todos os marcadores. Portanto, métricas globais elevadas não bastam para afirmar robustez.
+Avaliações em bases externas e estudos de incerteza são etapas necessárias antes de extrapolar os
+resultados.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+\end{document}
