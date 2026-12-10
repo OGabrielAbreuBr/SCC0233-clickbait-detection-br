@@ -1,2 +1,2 @@
 modelo,representacao,configuracao,f1_cv,f1_teste
-Regressão Logística,tfidf_atributos,"{'modelo': 'Regressão Logística', 'representacao': 'tfidf_atributos', 'C': 2.205511106862091}",0.9731917597787081,0.9748237663645518
+SGD Logístico,tfidf_atributos,"{'modelo': 'SGD Logístico', 'representacao': 'tfidf_atributos', 'penalty': 'l2', 'alpha': 2.545222949878672e-05, 'l1_ratio': 0.572682849036296}",0.9782265844885434,0.9784461152882206
