@@ -5,6 +5,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[brazil]{babel}
 \usepackage{graphicx,url}
+\usepackage{float}
 \usepackage{booktabs,tabularx,array}
 \usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
@@ -49,7 +50,7 @@ resultados se limitam a esta base e não demonstram validade externa.
 \end{resumo}
 
 \newcommand{\figura}[3]{%
-  \begin{figure}[ht]
+  \begin{figure}[H]
     \centering
     \includegraphics[width=#2\textwidth]{#1}
     \caption{#3}
