@@ -1,0 +1,2 @@
+modelo,representacao,configuracao,f1_cv,f1_teste
+Regressão Logística,tfidf_atributos,"{'modelo': 'Regressão Logística', 'representacao': 'tfidf_atributos', 'C': 2.205511106862091}",0.9731917597787081,0.9748237663645518
