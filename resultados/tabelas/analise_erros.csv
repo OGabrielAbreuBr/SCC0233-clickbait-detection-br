@@ -1,21 +1,41 @@
 text,verdadeiro,previsto,probabilidade_clickbait,tipo_erro,confianca_erro,distancia_05,modelo
-Goleiro do Time W faz defesa incrível e garante a vitória no último minuto,0,1,0.9960243189181928,Falso positivo,0.9960243189181928,0.49602431891819276,Regressão Logística
-Alguns pássaros são capazes de imitar sons humanos de forma surpreendente,0,1,0.7555212329564241,Falso positivo,0.7555212329564241,0.25552123295642415,Regressão Logística
-Escândalo no tapete vermelho: Celebridade é flagrada com look ousado em evento de gala,0,1,0.7042262052814515,Falso positivo,0.7042262052814515,0.20422620528145152,Regressão Logística
-Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6501232034347417,Falso positivo,0.6501232034347417,0.15012320343474173,Regressão Logística
-Acordo histórico impulsiona economia brasileira para novas alturas,1,0,0.03840697226036799,Falso negativo,0.9615930277396321,0.461593027739632,Regressão Logística
-Taylor Swift choca fãs ao revelar planos para mega turnê mundial em 2023,1,0,0.05705662794453344,Falso negativo,0.9429433720554665,0.4429433720554666,Regressão Logística
-Dólar dispara e especialistas alertam para o caos econômico,1,0,0.060892580044361384,Falso negativo,0.9391074199556386,0.4391074199556386,Regressão Logística
-Fenômeno: jogador C faz hat-trick e brilha em campo,1,0,0.08132196740108036,Falso negativo,0.9186780325989197,0.41867803259891967,Regressão Logística
-Políticos debatem mudança que pode afetar drasticamente seu bolso,1,0,0.0990504684345507,Falso negativo,0.9009495315654493,0.4009495315654493,Regressão Logística
-Gigi Hadid arrasa e é coroada modelo do ano em premiação de moda,1,0,0.12174802927280598,Falso negativo,0.8782519707271941,0.378251970727194,Regressão Logística
-Grande operação policial desmantela quadrilha do tráfico na cidade,1,0,0.1261827667238914,Falso negativo,0.8738172332761086,0.3738172332761086,Regressão Logística
-Pesquisa revela desconfiança generalizada: Índice de confiança do consumidor despenca,1,0,0.1264612516671115,Falso negativo,0.8735387483328885,0.37353874833288847,Regressão Logística
-Fuga cinematográfica: presos perigosos escapam de prisão de segurança máxima em ousada ação planejada,1,0,0.4913986773192217,Falso negativo,0.5086013226807783,0.00860132268077829,Regressão Logística
-Assalto cinematográfico a banco termina em perseguição policial e prisão de criminosos,1,0,0.48902022171459875,Falso negativo,0.5109797782854013,0.010979778285401254,Regressão Logística
-Escândalo: Árbitro decide jogo com pênalti duvidoso no apagar das luzes,1,0,0.488738810345324,Falso negativo,0.5112611896546759,0.011261189654675985,Regressão Logística
-Brasileiro conquista corações em Paris e é considerado o turista mais amado da cidade luz,1,0,0.48448478182092986,Falso negativo,0.5155152181790701,0.015515218179070145,Regressão Logística
-Revolta: Deputados aprovam projeto polêmico que pode transformar a educação no país,1,0,0.46570352276996063,Falso negativo,0.5342964772300394,0.03429647723003937,Regressão Logística
-Bomba: Justin Bieber e Hailey Baldwin têm briga feia em restaurante chique de Los Angeles,1,0,0.45869436470371017,Falso negativo,0.5413056352962898,0.04130563529628983,Regressão Logística
-Drama e emoção: Seleção nacional luta até o fim e garante vaga na fase seguinte do torneio,1,0,0.4342571072964156,Falso negativo,0.5657428927035844,0.06574289270358441,Regressão Logística
-Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.43092112401485966,Falso negativo,0.5690788759851404,0.06907887598514034,Regressão Logística
+Goleiro do Time W faz defesa incrível e garante a vitória no último minuto,0,1,0.9960243189181928,Falso positivo,0.9960243189181928,0.49602431891819276,Melhor manual - Regressão Logística
+Alguns pássaros são capazes de imitar sons humanos de forma surpreendente,0,1,0.7555212329564241,Falso positivo,0.7555212329564241,0.25552123295642415,Melhor manual - Regressão Logística
+Escândalo no tapete vermelho: Celebridade é flagrada com look ousado em evento de gala,0,1,0.7042262052814515,Falso positivo,0.7042262052814515,0.20422620528145152,Melhor manual - Regressão Logística
+Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6501232034347417,Falso positivo,0.6501232034347417,0.15012320343474173,Melhor manual - Regressão Logística
+Acordo histórico impulsiona economia brasileira para novas alturas,1,0,0.03840697226036799,Falso negativo,0.9615930277396321,0.461593027739632,Melhor manual - Regressão Logística
+Taylor Swift choca fãs ao revelar planos para mega turnê mundial em 2023,1,0,0.05705662794453344,Falso negativo,0.9429433720554665,0.4429433720554666,Melhor manual - Regressão Logística
+Dólar dispara e especialistas alertam para o caos econômico,1,0,0.060892580044361384,Falso negativo,0.9391074199556386,0.4391074199556386,Melhor manual - Regressão Logística
+Fenômeno: jogador C faz hat-trick e brilha em campo,1,0,0.08132196740108036,Falso negativo,0.9186780325989197,0.41867803259891967,Melhor manual - Regressão Logística
+Políticos debatem mudança que pode afetar drasticamente seu bolso,1,0,0.0990504684345507,Falso negativo,0.9009495315654493,0.4009495315654493,Melhor manual - Regressão Logística
+Gigi Hadid arrasa e é coroada modelo do ano em premiação de moda,1,0,0.12174802927280598,Falso negativo,0.8782519707271941,0.378251970727194,Melhor manual - Regressão Logística
+Grande operação policial desmantela quadrilha do tráfico na cidade,1,0,0.1261827667238914,Falso negativo,0.8738172332761086,0.3738172332761086,Melhor manual - Regressão Logística
+Pesquisa revela desconfiança generalizada: Índice de confiança do consumidor despenca,1,0,0.1264612516671115,Falso negativo,0.8735387483328885,0.37353874833288847,Melhor manual - Regressão Logística
+Fuga cinematográfica: presos perigosos escapam de prisão de segurança máxima em ousada ação planejada,1,0,0.4913986773192217,Falso negativo,0.5086013226807783,0.00860132268077829,Melhor manual - Regressão Logística
+Assalto cinematográfico a banco termina em perseguição policial e prisão de criminosos,1,0,0.48902022171459875,Falso negativo,0.5109797782854013,0.010979778285401254,Melhor manual - Regressão Logística
+Escândalo: Árbitro decide jogo com pênalti duvidoso no apagar das luzes,1,0,0.488738810345324,Falso negativo,0.5112611896546759,0.011261189654675985,Melhor manual - Regressão Logística
+Brasileiro conquista corações em Paris e é considerado o turista mais amado da cidade luz,1,0,0.48448478182092986,Falso negativo,0.5155152181790701,0.015515218179070145,Melhor manual - Regressão Logística
+Revolta: Deputados aprovam projeto polêmico que pode transformar a educação no país,1,0,0.46570352276996063,Falso negativo,0.5342964772300394,0.03429647723003937,Melhor manual - Regressão Logística
+Bomba: Justin Bieber e Hailey Baldwin têm briga feia em restaurante chique de Los Angeles,1,0,0.45869436470371017,Falso negativo,0.5413056352962898,0.04130563529628983,Melhor manual - Regressão Logística
+Drama e emoção: Seleção nacional luta até o fim e garante vaga na fase seguinte do torneio,1,0,0.4342571072964156,Falso negativo,0.5657428927035844,0.06574289270358441,Melhor manual - Regressão Logística
+Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.43092112401485966,Falso negativo,0.5690788759851404,0.06907887598514034,Melhor manual - Regressão Logística
+Goleiro do Time W faz defesa incrível e garante a vitória no último minuto,0,1,0.9999999996543114,Falso positivo,0.9999999996543114,0.4999999996543114,AutoML - SGD Logístico
+Alguns pássaros são capazes de imitar sons humanos de forma surpreendente,0,1,0.9999999478461172,Falso positivo,0.9999999478461172,0.49999994784611723,AutoML - SGD Logístico
+Escândalo no tapete vermelho: Celebridade é flagrada com look ousado em evento de gala,0,1,0.739058659611492,Falso positivo,0.739058659611492,0.23905865961149197,AutoML - SGD Logístico
+Árbitro marca pênalti polêmico e gera discussão no jogo entre Time A e Time B,0,1,0.6186607667325824,Falso positivo,0.6186607667325824,0.11866076673258241,AutoML - SGD Logístico
+"Mel é o único alimento que não estraga, podendo ser encontrado em tumbas egípcias ainda comestível",0,1,0.5518721031414123,Falso positivo,0.5518721031414123,0.05187210314141233,AutoML - SGD Logístico
+Taylor Swift choca fãs ao revelar planos para mega turnê mundial em 2023,1,0,0.004486892840016744,Falso negativo,0.9955131071599832,0.49551310715998326,AutoML - SGD Logístico
+Acordo histórico impulsiona economia brasileira para novas alturas,1,0,0.022943113333725035,Falso negativo,0.977056886666275,0.477056886666275,AutoML - SGD Logístico
+Fenômeno: jogador C faz hat-trick e brilha em campo,1,0,0.04505823425293508,Falso negativo,0.9549417657470649,0.4549417657470649,AutoML - SGD Logístico
+Dólar dispara e especialistas alertam para o caos econômico,1,0,0.04763633366828195,Falso negativo,0.9523636663317181,0.45236366633171804,AutoML - SGD Logístico
+Políticos debatem mudança que pode afetar drasticamente seu bolso,1,0,0.06836731948884633,Falso negativo,0.9316326805111537,0.43163268051115367,AutoML - SGD Logístico
+Gigi Hadid arrasa e é coroada modelo do ano em premiação de moda,1,0,0.10762075625154202,Falso negativo,0.892379243748458,0.392379243748458,AutoML - SGD Logístico
+Pesquisa revela desconfiança generalizada: Índice de confiança do consumidor despenca,1,0,0.10816785023123848,Falso negativo,0.8918321497687616,0.3918321497687615,AutoML - SGD Logístico
+O sequestro que abalou uma cidade: criança é encontrada em condições chocantes,1,0,0.1099874986049933,Falso negativo,0.8900125013950066,0.3900125013950067,AutoML - SGD Logístico
+Polêmica: Deputados debatem reforma que pode mudar o futuro dos aposentados,1,0,0.4898065949305857,Falso negativo,0.5101934050694144,0.010193405069414296,AutoML - SGD Logístico
+Escândalo: Árbitro decide jogo com pênalti duvidoso no apagar das luzes,1,0,0.4859109191295744,Falso negativo,0.5140890808704256,0.014089080870425597,AutoML - SGD Logístico
+Selena Gomez é flagrada aos beijos com famoso cantor em festa badalada,1,0,0.4736594170000782,Falso negativo,0.5263405829999218,0.026340582999921813,AutoML - SGD Logístico
+Escândalo: Polícia descobre esquema de armas ilegais em rede criminosa,1,0,0.4727994510277587,Falso negativo,0.5272005489722413,0.02720054897224128,AutoML - SGD Logístico
+Sucesso absoluto: Campeonato de Futebol Amador bate recordes de público e participantes,1,0,0.4662479199864907,Falso negativo,0.5337520800135094,0.03375208001350932,AutoML - SGD Logístico
+Revolta: Deputados aprovam projeto polêmico que pode transformar a educação no país,1,0,0.45945649722575455,Falso negativo,0.5405435027742455,0.040543502774245455,AutoML - SGD Logístico
+Acordo secreto entre partidos promete revolução no combate à pobreza no país,1,0,0.44414638788916116,Falso negativo,0.5558536121108388,0.055853612110838835,AutoML - SGD Logístico
