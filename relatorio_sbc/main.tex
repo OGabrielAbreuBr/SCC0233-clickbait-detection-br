@@ -63,11 +63,10 @@ necessariamente falsidade, mas pode dificultar a avaliação do conteúdo antes 
 automática é, portanto, um problema de classificação de textos com implicações para a qualidade da
 informação.
 
-A revisão de Jácobo-Morales e Marino-Jiménez \cite{jacobo2024} sintetiza indicadores linguísticos
-recorrentes, como pronomes, imperativos, linguagem emocional, pontuação, números e suspense. Estudos
-de classificação frequentemente utilizam TF-IDF e modelos tradicionais \cite{lwin2025,alarfaj2026};
-ainda assim, o desempenho pode refletir regularidades particulares da base. Também é necessário
-avaliar as probabilidades produzidas, pois F1 e acurácia não medem calibração \cite{niculescu2005}.
+Estudos de classificação de clickbait costumam explorar padrões lexicais e estruturais das
+manchetes, mas seus resultados dependem do idioma, da base e do protocolo de avaliação. Como F1 e
+acurácia não medem a confiabilidade das probabilidades, também é relevante avaliar calibração
+\cite{niculescu2005}.
 
 Este trabalho compara modelos e representações para títulos em português brasileiro e avalia
 calibração, interpretabilidade e robustez a marcadores superficiais. A análise AutoML amplia a
@@ -76,6 +75,28 @@ Trees, AdaBoost e SGD Logístico. As perguntas de pesquisa são: (QP1) quais atr
 relevantes? (QP2) como modelos e representações afetam o desempenho? (QP3) a calibração melhora a
 qualidade probabilística? (QP4) os modelos dependem de marcadores superficiais? (QP5) como variam
 entre folds e em títulos sem tais marcadores?
+
+\section{Trabalhos Relacionados}
+Jácobo-Morales e Marino-Jiménez \cite{jacobo2024} revisaram 165 estudos publicados entre 2015 e
+2023 e identificaram forte concentração de pesquisas em inglês. A revisão organiza a literatura
+em torno da detecção automática, dos recursos semânticos das manchetes, da curiosidade despertada
+no público e da credibilidade dos títulos. Esse panorama motiva avaliar modelos em português
+brasileiro, considerando as particularidades da língua e da base utilizada.
+
+Entre os trabalhos de classificação, Lwin et al. \cite{lwin2025} investigaram classificadores
+tradicionais com representações CountVectorizer. Alarfaj et al. \cite{alarfaj2026} ampliaram a
+comparação de representações, incluindo TF-IDF, n-gramas, atributos linguísticos e embeddings, e
+avaliaram modelos tradicionais e neurais, entre eles RoBERTa, em manchetes em inglês. Esses estudos
+mostram diferentes escolhas de representação e complexidade de modelo; como usam outros idiomas,
+bases e protocolos, suas métricas não são diretamente comparáveis às deste trabalho.
+
+Para o português brasileiro, Rosa disponibilizou a base Detector de Clickbait BR e um modelo
+Random Forest que combina TF-IDF e atributos numéricos \cite{rosa2025dataset,rosa2025modelo}. O
+presente estudo reutiliza essa base, mas estabelece seu próprio processo de limpeza e partição e
+compara classificadores manuais e uma busca AutoML. Também avalia calibração, ablação e desempenho
+em subconjuntos sem marcadores, aspectos que complementam a avaliação divulgada junto ao modelo.
+Por fim, a comparação entre calibração sigmoidal e isotônica segue a motivação de que bom desempenho
+de classificação não garante probabilidades confiáveis \cite{niculescu2005}.
 
 \section{Dados e análise exploratória}
 \subsection{Base, limpeza e partições}
